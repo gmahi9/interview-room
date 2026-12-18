@@ -42,6 +42,7 @@ export function ReviewCard({
       )}
       <div className="metric-grid">
         <Metric
+          tone="accent"
           label={inputMode === 'speech' ? 'Speaking pace' : 'Drafting pace'}
           value={analysis.wordsPerMinute > 0 ? `${analysis.wordsPerMinute} wpm` : 'n/a'}
           detail={`${analysis.wordCount} words in ${formatClock(durationSeconds)}`}
@@ -77,6 +78,7 @@ export function ReviewCard({
           detail={`Situation ${mark(analysis.star.situation)}, task ${mark(analysis.star.task)}, action ${mark(analysis.star.action)}, result ${mark(analysis.star.result)}`}
         />
         <Metric
+          tone="contrast"
           label="Key points"
           value={analysis.keywords.length ? `${covered} of ${analysis.keywords.length}` : 'n/a'}
           detail={analysis.keywords.map((item) => `${item.covered ? 'Covered' : 'Missing'}: ${item.point}`).join(' · ')}
@@ -110,9 +112,19 @@ export function ReviewCard({
   );
 }
 
-function Metric({ label, value, detail }: { label: string; value: string; detail: string }) {
+function Metric({
+  label,
+  value,
+  detail,
+  tone = 'default',
+}: {
+  label: string;
+  value: string;
+  detail: string;
+  tone?: 'default' | 'accent' | 'contrast';
+}) {
   return (
-    <div className="metric">
+    <div className={tone === 'default' ? 'metric' : `metric metric-${tone}`}>
       <p className="metric-label">{label}</p>
       <p className="metric-value">{value}</p>
       <p className="metric-detail">{detail}</p>

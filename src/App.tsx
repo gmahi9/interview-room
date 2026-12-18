@@ -64,7 +64,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#12110f' : '#efe6d6');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#07111f' : '#e7f2ff');
     try {
       localStorage.setItem('ipr-theme', theme);
     } catch {
